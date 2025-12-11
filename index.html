@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UCCS Brand Identity Kit</title>
+    <!-- Tailwind CSS for layout -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Official Primaries */
+            --uccs-gold: #CFB87C;
+            --uccs-black: #000000;
+            --uccs-white: #FFFFFF;
+            
+            /* Official Neutrals */
+            --uccs-dark-gray: #565A5C;
+            --uccs-light-gray: #A2A4A3;
+            
+            /* Extended/Variations */
+            --uccs-bright-gold: #E4BC62;
+            --uccs-darker-gold: #C2A053;
+            --uccs-pale-gold: #F1EBD9;
+            --uccs-charcoal: #343536;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FAFAFA;
+            color: var(--uccs-black);
+        }
+
+        /* Color Utility Classes */
+        .bg-uccs-gold { background-color: var(--uccs-gold); }
+        .bg-uccs-black { background-color: var(--uccs-black); }
+        .bg-uccs-white { background-color: var(--uccs-white); border: 1px solid #e5e5e5; }
+        .bg-uccs-dark-gray { background-color: var(--uccs-dark-gray); }
+        .bg-uccs-light-gray { background-color: var(--uccs-light-gray); }
+        
+        .bg-uccs-bright-gold { background-color: var(--uccs-bright-gold); }
+        .bg-uccs-darker-gold { background-color: var(--uccs-darker-gold); }
+        .bg-uccs-pale-gold { background-color: var(--uccs-pale-gold); }
+        .bg-uccs-charcoal { background-color: var(--uccs-charcoal); }
+
+        .text-uccs-gold { color: var(--uccs-gold); }
+        .text-uccs-black { color: var(--uccs-black); }
+        .text-uccs-dark-gray { color: var(--uccs-dark-gray); }
+
+        /* Smooth scroll and selection */
+        ::selection {
+            background: var(--uccs-gold);
+            color: var(--uccs-black);
+        }
+
+        /* Toast Notification Animation */
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+        .toast {
+            animation: slideIn 0.3s ease-out forwards;
+        }
+        .toast.hiding {
+            animation: fadeOut 0.3s ease-in forwards;
+        }
+    </style>
+</head>
+<body class="antialiased pb-20">
+
+    <!-- Toast Notification -->
+    <div id="toast-container" class="fixed top-5 right-5 z-50 pointer-events-none"></div>
+
+    <!-- Header Section -->
+    <header class="bg-black text-white pt-16 pb-12 px-6 shadow-lg border-b-4 border-[#CFB87C]">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center">
+                <div>
+                    <h2 class="text-[#CFB87C] font-bold tracking-widest text-sm uppercase mb-2">University of Colorado Colorado Springs</h2>
+                    <h1 class="text-5xl md:text-6xl font-bold tracking-tight">Brand Identity Kit</h1>
+                    <p class="mt-4 text-gray-400 text-lg max-w-xl">Unofficial digital style guide for Canva & Web Projects. Use this reference to maintain visual consistency.</p>
+                </div>
+                <div class="mt-8 md:mt-0 bg-[#343536] p-6 rounded-lg border border-[#565A5C]">
+                    <p class="text-sm text-gray-400 uppercase tracking-wider font-semibold mb-2">Primary Font</p>
+                    <p class="text-3xl font-bold text-white">Inter</p>
+                    <p class="text-sm text-[#CFB87C] mt-1">Substitute for Helvetica Neue</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6 py-12">
+
+        <!-- COLOR PALETTE SECTION -->
+        <section class="mb-20">
+            <div class="flex items-center gap-4 mb-8">
+                <div class="h-1 w-12 bg-black"></div>
+                <h2 class="text-3xl font-bold">Official Color Palette</h2>
+            </div>
+            <p class="mb-6 text-gray-600">Click any color card to copy its Hex code.</p>
+
+            <!-- Primary Colors -->
+            <h3 class="text-xl font-semibold mb-4 text-gray-800">Primary Colors</h3>
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-6 mb-12">
+                <!-- Card -->
+                <button onclick="copyColor('#CFB87C')" class="group text-left transition hover:scale-105 focus:outline-none">
+                    <div class="h-32 rounded-t-lg bg-uccs-gold shadow-sm group-hover:shadow-md relative">
+                        <div class="absolute inset-0 bg-black opacity-0 group-hover:opacity-10 flex items-center justify-center transition"></div>
+                    </div>
+                    <div class="bg-white p-4 rounded-b-lg border border-gray-100 shadow-sm">
+                        <p class="font-bold text-gray-900">CU Gold</p>
+                        <p class="text-sm text-gray-500 font-mono mt-1">#CFB87C</p>
+                    </div>
+                </button>
+                
+                <!-- Card -->
+                <button onclick="copyColor('#000000')" class="group text-left transition hover:scale-105 focus:outline-none">
+                    <div class="h-32 rounded-t-lg bg-uccs-black shadow-sm group-hover:shadow-md relative"></div>
+                    <div class="bg-white p-4 rounded-b-lg border border-gray-100 shadow-sm">
+                        <p class="font-bold text-gray-900">CU Black</p>
+                        <p class="text-sm text-gray-500 font-mono mt-1">#000000</p>
+                    </div>
+                </button>
+
+                <!-- Card -->
+                <button onclick="copyColor('#FFFFFF')" class="group text-left transition hover:scale-105 focus:outline-none">
+                    <div class="h-32 rounded-t-lg bg-uccs-white shadow-sm group-hover:shadow-md relative"></div>
+                    <div class="bg-white p-4 rounded-b-lg border border-gray-100 shadow-sm">
+                        <p class="font-bold text-gray-900">White</p>
+                        <p class="text-sm text-gray-500 font-mono mt-1">#FFFFFF</p>
+                    </div>
+                </button>
+
+                <!-- Card -->
+                <button onclick="copyColor('#565A5C')" class="group text-left transition hover:scale-105 focus:outline-none">
+                    <div class="h-32 rounded-t-lg bg-uccs-dark-gray shadow-sm group-hover:shadow-md relative"></div>
+                    <div class="bg-white p-4 rounded-b-lg border border-gray-100 shadow-sm">
+                        <p class="font-bold text-gray-900">Dark Gray</p>
+                        <p class="text-sm text-gray-500 font-mono mt-1">#565A5C</p>
+                    </div>
+                </button>
+
+                <!-- Card -->
+                <button onclick="copyColor('#A2A4A3')" class="group text-left transition hover:scale-105 focus:outline-none">
+                    <div class="h-32 rounded-t-lg bg-uccs-light-gray shadow-sm group-hover:shadow-md relative"></div>
+                    <div class="bg-white p-4 rounded-b-lg border border-gray-100 shadow-sm">
+                        <p class="font-bold text-gray-900">Light Gray</p>
+                        <p class="text-sm text-gray-500 font-mono mt-1">#A2A4A3</p>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Extended Colors -->
+            <h3 class="text-xl font-semibold mb-4 text-gray-800">Extended / Accent Palette</h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <!-- Card -->
+                <button onclick="copyColor('#E4BC62')" class="group text-left transition hover:scale-105 focus:outline-none">
+                    <div class="h-24 rounded-t-lg bg-uccs-bright-gold shadow-sm relative"></div>
+                    <div class="bg-white p-3 rounded-b-lg border border-gray-100 shadow-sm">
+                        <p class="font-bold text-sm text-gray-900">Bright Gold</p>
+                        <p class="text-xs text-gray-500 font-mono">#E4BC62</p>
+                    </div>
+                </button>
+
+                 <!-- Card -->
+                 <button onclick="copyColor('#C2A053')" class="group text-left transition hover:scale-105 focus:outline-none">
+                    <div class="h-24 rounded-t-lg bg-uccs-darker-gold shadow-sm relative"></div>
+                    <div class="bg-white p-3 rounded-b-lg border border-gray-100 shadow-sm">
+                        <p class="font-bold text-sm text-gray-900">Deep Gold</p>
+                        <p class="text-xs text-gray-500 font-mono">#C2A053</p>
+                    </div>
+                </button>
+
+                <!-- Card -->
+                <button onclick="copyColor('#F1EBD9')" class="group text-left transition hover:scale-105 focus:outline-none">
+                    <div class="h-24 rounded-t-lg bg-uccs-pale-gold shadow-sm relative border border-gray-200"></div>
+                    <div class="bg-white p-3 rounded-b-lg border border-gray-100 shadow-sm">
+                        <p class="font-bold text-sm text-gray-900">Pale Gold (Bg)</p>
+                        <p class="text-xs text-gray-500 font-mono">#F1EBD9</p>
+                    </div>
+                </button>
+
+                <!-- Card -->
+                <button onclick="copyColor('#343536')" class="group text-left transition hover:scale-105 focus:outline-none">
+                    <div class="h-24 rounded-t-lg bg-uccs-charcoal shadow-sm relative"></div>
+                    <div class="bg-white p-3 rounded-b-lg border border-gray-100 shadow-sm">
+                        <p class="font-bold text-sm text-gray-900">Charcoal</p>
+                        <p class="text-xs text-gray-500 font-mono">#343536</p>
+                    </div>
+                </button>
+            </div>
+        </section>
+
+        <!-- TYPOGRAPHY SECTION -->
+        <section class="mb-20">
+            <div class="flex items-center gap-4 mb-8">
+                <div class="h-1 w-12 bg-black"></div>
+                <h2 class="text-3xl font-bold">Typography</h2>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                <div class="grid md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-gray-200">
+                    
+                    <!-- Headlines -->
+                    <div class="p-8">
+                        <span class="inline-block bg-black text-white text-xs font-bold px-2 py-1 mb-4 rounded">HEADLINES</span>
+                        <p class="text-5xl font-bold mb-2">Aa</p>
+                        <p class="font-bold text-lg mb-4">Inter Bold (700)</p>
+                        <p class="text-gray-500 text-sm leading-relaxed">
+                            Use for main titles and high-impact messaging. In UCCS branding, headlines are often Sentence case or UPPERCASE.
+                        </p>
+                    </div>
+
+                    <!-- Subheads -->
+                    <div class="p-8">
+                        <span class="inline-block bg-gray-200 text-gray-700 text-xs font-bold px-2 py-1 mb-4 rounded">SUBHEADS</span>
+                        <p class="text-5xl font-semibold mb-2">Aa</p>
+                        <p class="font-semibold text-lg mb-4">Inter SemiBold (600)</p>
+                        <p class="text-gray-500 text-sm leading-relaxed">
+                            Use for section headers, buttons, and emphasis. Provides clear hierarchy without being overpowering.
+                        </p>
+                    </div>
+
+                    <!-- Body -->
+                    <div class="p-8">
+                        <span class="inline-block bg-gray-100 text-gray-600 text-xs font-bold px-2 py-1 mb-4 rounded">BODY TEXT</span>
+                        <p class="text-5xl font-normal mb-2">Aa</p>
+                        <p class="font-normal text-lg mb-4">Inter Regular (400)</p>
+                        <p class="text-gray-500 text-sm leading-relaxed">
+                            The workhorse for paragraphs. "The quick brown fox jumps over the lazy dog." Keep line heights open for readability.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- USAGE EXAMPLES -->
+        <section>
+            <div class="flex items-center gap-4 mb-8">
+                <div class="h-1 w-12 bg-black"></div>
+                <h2 class="text-3xl font-bold">Usage Examples</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                
+                <!-- Example 1: Dark Theme -->
+                <div class="bg-black text-white p-8 rounded-xl shadow-lg relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 p-4">
+                        <div class="w-20 h-1 bg-[#CFB87C]"></div>
+                    </div>
+                    <h3 class="text-[#CFB87C] font-bold tracking-widest text-xs mb-2">EVENTS</h3>
+                    <h4 class="text-3xl font-bold mb-4">Mountain Lion Orientation</h4>
+                    <p class="text-gray-300 mb-6 font-light">Join us for a welcome event designed to introduce you to campus life.</p>
+                    <button class="bg-[#CFB87C] text-black font-semibold py-2 px-6 rounded hover:bg-[#e4bc62] transition">
+                        Register Now
+                    </button>
+                    <p class="absolute bottom-4 right-6 text-xs text-gray-600 font-mono">Dark Theme (Preferred)</p>
+                </div>
+
+                <!-- Example 2: Light Theme -->
+                <div class="bg-white border border-gray-200 p-8 rounded-xl shadow-sm relative overflow-hidden">
+                    <h3 class="text-[#565A5C] font-bold tracking-widest text-xs mb-2">ACADEMICS</h3>
+                    <h4 class="text-3xl font-bold mb-4 text-black">College of Letters, Arts & Sciences</h4>
+                    <p class="text-gray-600 mb-6 leading-relaxed">Discover your passion through our diverse range of programs and research opportunities.</p>
+                    <div class="flex gap-3">
+                        <button class="bg-black text-white font-semibold py-2 px-6 rounded hover:bg-[#343536] transition">
+                            Learn More
+                        </button>
+                        <button class="text-black font-semibold py-2 px-6 rounded hover:bg-gray-100 transition">
+                            Contact Us
+                        </button>
+                    </div>
+                     <p class="absolute bottom-4 right-6 text-xs text-gray-300 font-mono">Light Theme</p>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-[#343536] text-gray-400 py-8 text-center text-sm border-t border-[#565A5C]">
+        <p>© 2025 Unofficial Brand Kit generated for Canva/Web use.</p>
+    </footer>
+
+    <script>
+        function copyColor(hex) {
+            // Create a temporary textarea element
+            const el = document.createElement('textarea');
+            el.value = hex;
+            document.body.appendChild(el);
+            el.select();
+            
+            // Execute copy
+            try {
+                document.execCommand('copy');
+                showToast(`Copied ${hex} to clipboard!`);
+            } catch (err) {
+                console.error('Unable to copy', err);
+                showToast(`Could not copy automatically. Code: ${hex}`);
+            }
+            
+            document.body.removeChild(el);
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            toast.className = 'toast bg-black text-white px-6 py-3 rounded-lg shadow-lg mb-3 flex items-center gap-3 border border-[#CFB87C]';
+            toast.innerHTML = `
+                <div class="w-2 h-2 rounded-full bg-[#CFB87C]"></div>
+                <span class="font-medium">${message}</span>
+            `;
+            
+            container.appendChild(toast);
+
+            // Remove after 3 seconds
+            setTimeout(() => {
+                toast.classList.add('hiding');
+                toast.addEventListener('animationend', () => {
+                    toast.remove();
+                });
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
